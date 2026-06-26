@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Tere Liye Book Collection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Tere Liye Books Collection</h1>
+        <p>Here are the books under the <span id="genre-title"></span> genre</p>
+    </header>
+    
+    <div class="book-grid" id="book-grid">
+        <!-- Buku akan ditampilkan di sini -->
+    </div>
+
+    <script>
+        const books = {
+            adventure: [
+                { title: "Bumi", image: "img/bumi.jpg" },
+                { title: "Bulan", image: "img/bulan.jpg" },
+                { title: "matahari", image: "img/matahari.jpg" },
+                { title: "Bintang", image: "img/bintang.jpg" },
+                { title: "ceroz dan batoza", image: "img/ceroz dan batoza.jpg" },
+                { title: "komet", image: "img/komet.jpg" },
+                { title: "komet minor", image: "img/komet minor.jpg" },
+                { title: "selena", image: "img/selena.jpg" },
+                { title: "nebula", image: "img/nebula.jpg" },
+                { title: "si putih", image: "img/si putih.jpg" }
+            ],
+            romance: [
+                { title: "Pulang", image: "img/romance/pulang.jpg" },
+                { title: "Pergi", image: "img/romance/pergi.jpg" },
+                { title: "Tentang Kamu", image: "img/romance/tentang kamu.jpg" },
+                { title: "Hujan", image: "img/romance/hujan.jpg" },
+                { title: "Sunset Bersama Rosie", image: "img/romance/sunset bersama rosie.jpg" },
+                { title: "Rindu", image: "img/romance/rindu.jpg" }
+            ],
+            fantasy: [  
+                { title: "Rembulan Tenggelam di Wajahmu", image: "img/fantasy/1.jpg" },
+                { title: "Si Anak Pintar", image: "img/fantasy/2.jpg" },
+                { title: "Si Anak Kuat", image: "img/fantasy/3.jpg" },
+                { title: "Si Anak Cahaya", image: "img/fantasy/4.jpg" },
+                { title: "Si Anak Special", image: "img/fantasy/5.jpg" }
+            ],
+            drama: [
+                { title: "Rembulan Tenggelam Di Wajahmu", image: "img/drama/1.jpg" },
+                { title: "Daun yang Jatuh Tak Pernah Membenci Angin ", image: "img/drama/2.jpg" },
+                { title: "Kau, Aku, dan Sepucuk Angpau Merah ", image: "img/drama/3.jpg" },
+                { title: "Berjuta Rasanya", image: "img/drama/4.jpg" }  
+            ]
+        };;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const genre = urlParams.get('genre');
+        const bookGrid = document.getElementById('book-grid');
+        const genreTitle = document.getElementById('genre-title');
+
+        genreTitle.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
+
+        if (books[genre]) {
+            books[genre].forEach(book => {
+                const bookCard = `
+                    <div class="book-card">
+                        <img src="${book.image}" alt="${book.title}">
+                        <h4>${book.title}</h4>
+                    </div>
+                `;
+                bookGrid.innerHTML += bookCard;
+            });
+        } else {
+            bookGrid.innerHTML = '<p>No books found for this genre.</p>';
+        }
+    </script>
+</body>
+</html>
